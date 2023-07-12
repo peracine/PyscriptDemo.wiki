@@ -26,8 +26,13 @@ The [pyscript](https://pyscript.net/latest/pyscript.js) script is required in th
 [@when](https://docs.pyscript.net/latest/reference/API/when.html) event handler
 
 **Event handling**  
-Handling events can be done with the `@when` decorator or the `py-*` attibute (https://docs.pyscript.net/latest/reference/API/attr_to_event.html).  
+Handling events can be done with the `@when` decorator or the `py-*` attribute (https://docs.pyscript.net/latest/reference/API/attr_to_event.html).  
 Elements can be added dynamically with `addEventListener` like in Javascript (https://docs.pyscript.net/latest/guides/event-handlers.html).
+
+**Packages**  
+Due to WebAssembly restrictions, some modules require customization in order to work with Pyodide.  
+This list is available on GitHub: [packages](https://github.com/pyodide/pyodide/tree/main/packages).  
+More information om packages: [package restrictions](https://docs.pyscript.net/latest/reference/faq.html#what-packages-can-i-use-can-i-use-anything-from-pypi)
 
 **Interactions between Python and Javascript**  
 The code can be written in both Python or Javascript.  
@@ -43,6 +48,22 @@ The HTTP Server can be started with the following instructions:
 The application will be available at this address: http://localhost:8000/
 
 ## Conclusion
+**Pros**  
+* Easy to learn with Python and HTML backgrounds.
+* Non-opinionated frontend.
+* Allows developers to manage the Python environment.
+* Interaction with REPL.
+* Major browsers/platforms are well supported.
+
+**Cons**  
+* Slow startup but they are working on it ([PyScript loading slowly](https://docs.pyscript.net/latest/reference/faq.html#why-is-pyscript-loading-so-slowly-why-cant-we-put-things-behind-a-cdn)).
+* Young framework with regular breaking changes.
+* Error messages can be obscure.
+* Package maintenance relies heavily on the community.
+
+This new framework will make the life a lot easier for developers and DevOps.  
+But if the 3 'bad' first points can be fixed in the future, most of the critical packages required customizations (pandas, scikit, sqlalchemy...) and few won't/cannot be integrated at all. Before going for this technology, testing external modules or checking their availability in the Pyodide repo is mandatory.
 
 ## References
-[PyScript](https://pyscript.net)
+* [PyScript](https://pyscript.net)
+* [Pyiodide](https://pyodide.org)
