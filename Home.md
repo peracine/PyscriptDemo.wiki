@@ -49,21 +49,22 @@ The application will be available at this address: http://localhost:8000/
 
 ## Conclusion
 **Pros**  
-* Easy to learn with Python and HTML backgrounds.
+* Fast learning curve.
 * Non-opinionated frontend.
-* Allows developers to manage the Python environment.
-* Interaction with REPL.
+* Managing Python environment per application.
+* REPL interface.
 * Major browsers/platforms are well supported.
 
 **Cons**  
 * Slow startup but they are working on it ([PyScript loading slowly](https://docs.pyscript.net/latest/reference/faq.html#why-is-pyscript-loading-so-slowly-why-cant-we-put-things-behind-a-cdn)).
-* Young framework with regular breaking changes.
+* Frequent breaking changes.
 * Error messages can be obscure.
 * Package maintenance relies heavily on the community.
+* Some important packages are still missing or are not compatible.
 
-This new framework will make the life a lot easier for developers and DevOps.  
-But if the 3 'bad' first points can be fixed in the future, most of the critical packages required customizations (pandas, scikit, sqlalchemy...) and few won't/cannot be integrated at all. Before going for this technology, testing external modules or checking their availability in the Pyodide repo is mandatory.
+This new framework will make the life easier for developers and DevOps and can improve the performance by getting access directly to the data (sqlalchemy, requests...) _if the required package is available_.  
+Breaking changes will decrease in the future, but the most of the critical packages required customizations (pandas, scikit, sqlalchemy...) and few will not/cannot be integrated at all. Before going further, testing external modules or checking their availability in the Pyodide repo is mandatory.
 
 ## References
-* [PyScript](https://pyscript.net)
-* [Pyiodide](https://pyodide.org)
+* [PyScript.net](https://pyscript.net)
+* [Pyiodide.org](https://pyodide.org)
