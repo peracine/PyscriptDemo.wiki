@@ -34,10 +34,6 @@ Due to WebAssembly restrictions, some modules require customization in order to 
 This list is available on GitHub: [packages](https://github.com/pyodide/pyodide/tree/main/packages).  
 More information om packages: [package restrictions](https://docs.pyscript.net/latest/reference/faq.html#what-packages-can-i-use-can-i-use-anything-from-pypi)
 
-**Interactions between Python and Javascript**  
-The code can be written in both Python or Javascript.  
-Thanks to Pyodide, it is possible to pass objects between Javascript and Python ([How to Pass Objects from PyScript to Javascript (and Vice Versa)](https://docs.pyscript.net/latest/guides/passing-objects.html)).
-
 ## Demo
 The repository must be cloned into the local directory.  
 The HTTP Server can be started with the following instructions:
@@ -47,24 +43,29 @@ The HTTP Server can be started with the following instructions:
 ```
 The application will be available at this address: http://localhost:8000/
 
+## Going further
+This short demo is a minimalist preview of what PyScript is capable of achieving, but a real application requires other features like:
+* [Plugin](https://docs.pyscript.net/latest/guides/custom-plugins.html) written in Python or js, enables reusability (still in beta).
+* [js module](https://docs.pyscript.net/latest/guides/passing-objects.html) allows access to all js functionalities (DOM, local storage, eval...)
+* Service Worker (still in beta).
+
 ## Conclusion
 **Pros**  
 * Fast learning curve.
 * Non-opinionated frontend.
 * Managing Python environment per application.
 * REPL interface.
-* Major browsers/platforms are well supported.
+* Major browsers/platforms are well supported (even if only Chrome is officially tested).
 
 **Cons**  
-* Slow startup but they are working on it ([PyScript loading slowly](https://docs.pyscript.net/latest/reference/faq.html#why-is-pyscript-loading-so-slowly-why-cant-we-put-things-behind-a-cdn)).
-* Frequent breaking changes.
-* Error messages can be obscure.
+* Still immature framework (frequent breaking changes, incomplete documentation, slow startup, obscure error message...)
 * Package maintenance relies heavily on the community.
 * Some important packages are still missing or are not compatible.
 
-This new framework will make the life easier for developers and DevOps and can improve the performance by getting access directly to the data (sqlalchemy, requests...) _if the required package is available_.  
+This new framework will make the life easier for developers and DevOps and can improve the performance by getting access directly to the data (sqlalchemy, requests...) _if the required packages are available_.  
 Breaking changes will decrease in the future, but the most of the critical packages required customizations (pandas, scikit, sqlalchemy...) and few will not/cannot be integrated at all. Before going further, testing external modules or checking their availability in the Pyodide repo is mandatory.
 
 ## References
 * [PyScript.net](https://pyscript.net)
 * [Pyiodide.org](https://pyodide.org)
+* [Anaconda PyScript forum](https://community.anaconda.cloud/c/tech-topics/pyscript/41)
