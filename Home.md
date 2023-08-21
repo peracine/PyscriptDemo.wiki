@@ -59,6 +59,7 @@ This short demo is a minimalist preview of what PyScript is capable of achieving
 
 **Cons**  
 * Still immature framework (frequent breaking changes, incomplete documentation, slow startup, obscure error message...)
+* Due to slow loading page, SPA framework is almost unavoidable.
 * Package maintenance relies heavily on the community.
 * Some important packages are still missing or are not compatible.
 
